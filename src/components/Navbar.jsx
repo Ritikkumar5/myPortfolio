@@ -1,0 +1,44 @@
+import React from 'react'
+import { navMenu } from '../assets/assets'
+import { FaArrowRight } from 'react-icons/fa'
+import { Link } from 'react-scroll'
+
+const Navbar = () => {
+  return (
+    <div className='fixed w-full py-4 px-8 z-50 backdrop-blur-3xl'>
+      <div className='max-w-7xl mx-auto px-6'>
+        <div className='flex items-center justify-between'>
+          {/* logo */}
+          <div className='text-2xl font-bold text-zinc-800'>
+            <span>THE-</span>
+            <span className='text-teal-800 font-orbitron'>RITIK</span>
+          </div>
+          {/* menu */}
+          <div className='hidden md:flex space-x-8 border border-gray-200 rounded-full px-10 py-4'>
+            {navMenu.map((item, index) => (
+              // <a key={index} href={`#${item}`}>{item}</a>
+               <Link
+                key={index}
+                to={item}          // ✅ ID target
+                smooth={true}      // ✅ Smooth scroll
+                duration={600}     // ✅ Animation time in ms
+                offset={-10}       // ✅ Navbar ke niche adjust karega
+                className='cursor-pointer hover:text-teal-700'
+              >{item.charAt(0).toUpperCase() + item.slice(1)}</Link>
+            ))}
+          </div>
+          {/* button */}
+          <div>
+            <button  onClick={() => window.open("/Ritik_resume.pdf", "_blank")} className='px-10 py-4 border border-zinc-800 rounded-full flex items-center gap-2 cursor-pointer text-slate-500 hover:text-slate-800 hover:translate-y-1 transition-all duration-300'>
+              Resume
+              <FaArrowRight className='text-gray-500 text-sm' />
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default Navbar
